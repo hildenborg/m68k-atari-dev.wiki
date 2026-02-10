@@ -8,8 +8,8 @@ It is currently supported on Linux and Windows (using WSL).
 
 ## Setup
 
-[Windows](Windows.md)  
-[Linux](Linux.md)  
+[Windows](Windows)  
+[Linux](Linux)  
 
 ## Usage
 
