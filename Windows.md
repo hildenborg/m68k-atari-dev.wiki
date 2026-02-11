@@ -9,12 +9,23 @@ Open PowerShell in administrator mode and enter:
 ```
 wsl --install
 ```
-From now on, a linux terminal is available by pressing the windows key and enter "wsl".  
-You can also open a linux terminal in the currently selected folder in file explorer, by holding shift and right click mouse and selecting linux terminal.  
+You will need to restart the computer when wsl install is finished.  
+From now on, a WSL (linux) terminal is available by pressing the windows key and enter "wsl".  
+  
+If nothing happens, that is because Windows 11 is a piece of crap and we need to do some extra steps:
+### Step 1a:
+Press the windows key and search for: "Turn Windows features on or off" and in that menu, make sure that: "Windows Subsystem for Linux" and "Virtual Machine Platform" is enabled.  
+Reboot the computer.  
+### Step 1b:
+Open PowerShell in administrator mode and enter:  
+```
+wsl --install Ubuntu
+```
+When asked, enter name and password and you should be done.  
 
 ## Step 2:
 __Make sure you have all packages needed.__  
-Open a linux terminal and enter:  
+Open a WSL terminal and enter:  
 ```
 sudo apt update
 sudo apt install build-essential texinfo flex bison libgmp-dev libmpfr-dev libmpc-dev gdb-multiarch socat hatari python3
@@ -22,41 +33,51 @@ sudo apt install build-essential texinfo flex bison libgmp-dev libmpfr-dev libmp
 
 ## Step 3:
 __Download the m68k-atari-dev repository.__  
-In the linux terminal, go to a folder where you want to download the repository and enter:  
+In the WSL terminal, go to a folder where you want to download the repository and enter:  
 ```
 git clone https://github.com/hildenborg/m68k-atari-dev.git
 ```
 
 ## Step 4:
 __Build and install the m68k-atari-elf toolchain and libraries.__  
-In the linux terminal, enter:  
+In the WSL terminal, enter:  
 ```
 cd m68k-atari-dev
 ./build.sh
 ```
 This will take time.  
+As Windows don't understand that a computer that uses 100% cpu time is busy, it might decide that now is a good time to update and reboot the system. So I recommend to occasionally touch the mouse or keyboard to avoid that...  
 When this is done, the entire toolchain is located at: ~/toolchain/m68k-atari-dev  
 
 ## Step 5:
-__Install VsCode and extensions.__  
+__Install VsCode and Windows extensions.__  
 Browse to: https://code.visualstudio.com/ and install VsCode (for windows).  
 Open PowerShell and enter:  
+```
+code --install-extension ms-vscode-remote.remote-wsl
+```
+Open VsCode and look at the lower left corner for a symbol that have the mouseover text: "Open a Remote Window".  
+Click on that symbol and then select "Connect to WSL" from the drop down menu.  
+Close VsCode and any open WSL windows.  
+
+## Step 6:
+__Install VsCode WSL extensions.__  
+Open a WSL terminal and enter:
 ```
 code --install-extension ms-vscode.cpptools-extension-pack
 code --install-extension eclipse-cdt.cdt-gdb-vscode
 code --install-extension eclipse-cdt.memory-inspector
-code --install-extension ms-vscode-remote.remote-wsl
 ```
 There are many different 68000 assembly syntax highlighters to choose from. One of those that works well can be installed with:
 ```
 code --install-extension clcxce.motorola-68k-assembly
 ```
 
-## Step 6:
+## Step 7:
 __Setup a gem drive for Hatari.__  
 No need to install Hatari, it was already done in step 2.  
 Note: we will be using Hatari running in WSL, which have nothing to do with any other Hatari installation you might have in Windows.  
-To prepare the gem drive, open a linux terminal and enter:  
+To prepare the gem drive, open a WSL terminal and enter:  
 ```
 cd
 mkdir sthd
@@ -64,16 +85,16 @@ cd sthd
 cp ~/toolchain/m68k-atari-elf/bin/gdbsrv.ttp gdbsrv.ttp
 ```
 "gdbsrv.ttp" is the gdbserver that VsCode will use for remote debugging.  
-You also need to make sure that Hatari in WSL have a valid TOS rom. In a linux terminal, enter:
+You also need to make sure that Hatari in WSL have a valid TOS rom. In a WSL terminal, enter:
 ```
 hatari
 ```
 And it will tell you where it expects to find the TOS rom.  
-If you a TOS rom, [EmuTos can be recomended.](https://emutos.sourceforge.io/)  
+If you need a TOS rom, [EmuTos can be recomended.](https://emutos.sourceforge.io/)  
 
-## Step 7:
+## Step 8:
 __Try it out.__  
-Open a linux terminal in the "m68k-atari-dev/extras/vscode_hatari" repository folder, and enter:
+Open a WSL terminal in the "m68k-atari-dev/extras/vscode_hatari" repository folder, and enter:
 ```
 ./vscode.sh
 ```
