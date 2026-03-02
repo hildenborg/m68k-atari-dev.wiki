@@ -22,5 +22,5 @@ It is possible to build the toolchain on Mac, [but getting debugging to work is 
 
 ## Technical information
 
-[Stdio and CRLF](Stdio)
+[Stdio and CRLF](Stdio)  
 [Toolchain](ToolTech)  
